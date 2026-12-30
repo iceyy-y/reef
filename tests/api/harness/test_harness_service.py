@@ -184,7 +184,7 @@ def test_an_import_while_control_has_no_load_slot_answers_a_retryable_503(tmp_pa
                 refused = await client.post("/reef/harness/import", headers=HEADERS, json=body)
                 error = (await refused.json())["error"]
                 # The import is valid: control answers that it cannot take it now, so the client can retry.
-                assert (refused.status, error["retryable"]) == (503, True)
+                assert (refused.status, error["code"], error["retryable"]) == (503, "artifact_unavailable", True)
 
         asyncio.run(run())
     finally:
